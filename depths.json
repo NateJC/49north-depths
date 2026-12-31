@@ -1,0 +1,17 @@
+{
+  "source": "https://www.ski49n.com/mountain-info/expanded-conditions",
+  "units": "in",
+  "reports": [
+    {
+      "date": 1798567080,
+      "base": 31,
+      "summit": 53
+    },
+    {
+      "date": 1798668900,
+      "base": 34,
+      "summit": 57
+    }
+  ],
+  "lastCheckedDay": "2026-12-30"
+}
