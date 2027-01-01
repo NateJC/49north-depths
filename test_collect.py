@@ -9,6 +9,19 @@ class ArchiveTests(unittest.TestCase):
     page = ('Last updated: 12/30/26 at 11:50pm <h3>New Snow</h3> Base 24 Hours 1" '
             'Snow Depth 34&quot; Summit 24 Hours 6" Snow Depth 57" Weather Conditions')
 
+    def test_banner_time_is_not_the_table_time(self):
+        now = datetime(2027, 1, 1, 8, tzinfo=PACIFIC)
+        page = ('Last updated: 01/01/27 at 6:59am <section class="mountain-stats">\n'
+                'Last updated: 01/01/27 at 5:03am <h3>New Snow</h3> Base 12 Hours 0" '
+                'Snow Depth 36" Summit 12 Hours Trace" Snow Depth 60" Weather Conditions</section>')
+        reading = parse(page, now)
+        self.assertEqual(reading, {"date": int(now.replace(hour=5, minute=3).timestamp()),
+                                   "base": 36, "summit": 60})
+        with self.assertRaises(ValueError):
+            parse(page.replace('class="mountain-stats"', ''), now)
+        with self.assertRaises(ValueError):
+            parse(page.replace('Snow Depth 60"', 'Snow Depth Trace"'), now)
+
     def test_report_day_and_late_revision(self):
         archive = {"source": SOURCE, "units": "in", "reports": []}
         late = parse(self.page, self.now)

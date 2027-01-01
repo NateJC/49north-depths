@@ -16,6 +16,11 @@
       "date": 1798727340,
       "base": 36,
       "summit": 60
+    },
+    {
+      "date": 1798808580,
+      "base": 36,
+      "summit": 60
     }
   ],
   "lastCheckedDay": "2027-01-01"

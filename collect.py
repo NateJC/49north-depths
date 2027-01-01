@@ -14,6 +14,11 @@ FILE = Path(__file__).with_name("depths.json")
 
 
 def parse(page, now):
+    # The site's banner can show a different update time than the snow table.
+    stats = re.search(r"""<section\b[^>]*class=["'][^"']*\bmountain-stats\b[^"']*["'][^>]*>(.*?)</section>""",
+                      page, re.I | re.S)
+    if stats:
+        page = stats[1]
     text = " ".join(html.unescape(re.sub(r"<[^>]*>", " ", page)).split())
     stamps = set(re.findall(r"Last updated:\s*(\d+/\d+/\d+ at \d+:\d+[ap]m)", text, re.I))
     if len(stamps) != 1:
